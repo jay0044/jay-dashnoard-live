@@ -1,70 +1,232 @@
-# Getting Started with Create React App
+# 📊 Real-Time Data Dashboard with Custom SVG Chart Engine
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 🚀 Project Overview
 
-## Available Scripts
+This project is a **real-time monitoring dashboard** inspired by tools like Datadog and Grafana.
+It visualizes live streaming data using **custom-built SVG charts (no charting libraries)** and supports dynamic widgets, alerts, and export functionality.
 
-In the project directory, you can run:
+The application demonstrates strong fundamentals in:
 
-### `npm start`
+- Real-time data handling
+- Custom rendering using SVG
+- Performance optimization
+- UI/UX engineering
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ⭐ Highlights
 
-### `npm test`
+- Built **Line, Bar, and Area charts from scratch (no libraries)**
+- Real-time streaming data engine using custom pub/sub
+- Responsive widgets using ResizeObserver (no window resize)
+- Export charts as **SVG and PNG**
+- Draggable 12-column grid layout with persistence
+- Time range replay (1m, 5m, 15m, 1h)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **React (Functional Components + Hooks)**
+- **Custom Pub/Sub Data Engine**
+- **SVG (for chart rendering)**
+- **CSS Variables (Theming)**
+- **ResizeObserver API**
+- **LocalStorage (Persistence)**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## ⚙️ Core Features
 
-### `npm run eject`
+### 📈 1. Custom SVG Chart Engine
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Built **Line, Bar, and Area charts from scratch using SVG**
+- Implemented scaling logic for dynamic datasets
+- Smooth animated transitions using `path interpolation`
+- Sliding window (last 60 data points)
+- Fully responsive using `ResizeObserver`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 🔴 2. Real-Time Data Engine
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Simulated WebSocket using `setInterval`
+- Custom **pub/sub system**
+- Supports:
+  - Live streaming updates
+  - Pause / Resume per widget
+  - Buffered historical replay
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 🧱 3. Draggable Grid Layout
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Custom **12-column grid system (no libraries)**
+- Widgets:
+  - Draggable
+  - Snap to grid
+  - Persist layout to `localStorage`
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### ⏱️ 4. Time Range Replay
 
-### Analyzing the Bundle Size
+- Selectable time ranges:
+  - 1 minute
+  - 5 minutes
+  - 15 minutes
+  - 1 hour
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Data dynamically sliced from buffered stream
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 🚨 5. Alerting System
 
-### Advanced Configuration
+- Configurable threshold per widget
+- When threshold is breached:
+  - Widget border highlights
+  - Toast notification appears
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- Toast queue:
+  - Maximum 3 visible alerts
+  - Auto-dismiss after 3 seconds
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### 🎨 6. Theming
 
-### `npm run build` fails to minify
+- Light / Dark theme using CSS variables
+- Theme persisted in `localStorage`
+- No flicker on reload
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+### 📤 7. Export Functionality
+
+- Export charts as:
+  - **SVG** (serialized directly)
+  - **PNG** (SVG → Canvas → Image)
+
+- Enables easy sharing and reporting
+
+---
+
+## 📐 SVG Rendering Approach
+
+Charts are generated using normalized coordinate mapping:
+
+- X-axis:
+  index / (totalPoints - 1) \* width
+
+- Y-axis:
+  (value - min) / (max - min) \* height
+
+This ensures:
+
+- Accurate scaling across datasets
+- Smooth visual transitions
+- Consistent rendering performance
+
+---
+
+## 🔄 Data Layer Design (Pub/Sub)
+
+A custom pub/sub system is used for real-time streaming:
+
+- A central data emitter generates values every second
+- Widgets subscribe via a custom hook (`useMetrics`)
+- Each widget maintains its own independent state
+
+### Benefits:
+
+- No unnecessary re-renders
+- Independent widget control
+- Clean separation of data and UI
+
+---
+
+## ⚡ Performance Optimizations
+
+- Controlled state updates to avoid re-renders
+- Limited buffer size (sliding window)
+- Lightweight SVG rendering
+- Efficient subscription management
+
+---
+
+## 📁 Folder Structure
+
+```
+src/
+ ├── charts/
+ │    ├── LineChart.jsx
+ │    ├── BarChart.jsx
+ │    └── AreaChart.jsx
+ │
+ ├── components/
+ │    ├── Dashboard.jsx
+ │    ├── Widget.jsx
+ │    └── Toast.jsx
+ │
+ ├── hooks/
+ │    └── useMetrics.js
+ │
+ ├── utils/
+ │    └── pubsub.js
+ │
+ ├── styles/
+ │    └── index.css
+ │
+ └── App.js
+```
+
+---
+
+## ▶️ Getting Started
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run project
+
+```bash
+npm start
+```
+
+### Build for production
+
+```bash
+npm run build
+```
+
+---
+
+## 🌐 Live Demo
+
+👉 https://jay-dashboard-live.netlify.app
+
+---
+
+## 📦 GitHub Repository
+
+👉 https://github.com/jay0044/jay-dashnoard-live.git
+
+
+---
+
+## 🧠 What I Would Improve with More Time
+
+- Add anomaly detection using statistical methods
+- Implement cross-widget correlation
+- Add unit tests for SVG calculations
+- Improve grid system with resize handles
+
+---
+
+## 👨‍💻 Author
+
+**Jay Parmar**
